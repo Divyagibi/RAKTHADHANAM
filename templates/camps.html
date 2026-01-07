@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Rakthadhanam - Camps Organized</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .camps-container {
+      display: flex;
+      gap: 2rem;
+      padding: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .camps-info,
+    .camps-form {
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .camps-info h2,
+    .camps-form h2 {
+      color: hsl(0, 70%, 45%);
+      margin-bottom: 1.5rem;
+    }
+
+    .camp-card {
+      background: #f9f9f9;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid hsl(0, 70%, 45%);
+    }
+
+    .camp-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #2c3e50;
+    }
+
+    .camp-card p {
+      margin: 0.5rem 0 0;
+      color: #555;
+    }
+
+    .camps-form input,
+    .camps-form textarea,
+    .camps-form select,
+    .camps-form button {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .camps-form button {
+      background-color: hsl(0, 70%, 45%);
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .camps-form button:hover {
+      background-color: hsl(0, 70%, 40%);
+    }
+
+    @media (max-width: 992px) {
+      .camps-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <h1>RAKTHADHANAM</h1>
+    <p class="subtitle">Helping Hands</p>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='RAKTHADHANAM.png') }}" alt="Rakthadhanam Logo" class="logo-img">
+    </div>
+  </header>
+
+  <main class="camps-container">
+    <!-- Camps List -->
+    <div class="camps-info">
+      <h2>Recent Blood Donation Camps</h2>
+
+      {% if camps %}
+      {% for camp in camps %}
+      <div class="camp-card">
+        <h3>{{ camp.name }}</h3>
+        <p>Date: {{ camp.date }} | Location: {{ camp.location }}</p>
+        <p>Organizer: {{ camp.organizer }}</p>
+        <p>{{ camp.description }}</p>
+      </div>
+      {% endfor %}
+      {% else %}
+      <p>No upcoming camps scheduled.</p>
+      {% endif %}
+    </div>
+
+    <!-- Camp Registration Form -->
+    <div class="camps-form">
+      <h2>Organize a New Camp</h2>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <div
+        style="padding: 10px; margin-bottom: 10px; border-radius: 5px; background-color: {% if category=='error' %}#f8d7da{% else %}#d4edda{% endif %}; color: {% if category=='error' %}#721c24{% else %}#155724{% endif %};">
+        {{ message }}
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+
+      <form action="{{ url_for('camps') }}" method="post">
+        <input type="text" name="organization" placeholder="Organization / Club Name" required>
+        <input type="date" name="date" required>
+        <input type="text" name="location" placeholder="Location / Venue" required>
+        <select name="district" required>
+          <option value="">Select District</option>
+          <option>Trivandrum</option>
+          <option>Kollam</option>
+          <option>Pathanamthitta</option>
+          <option>Alappuzha</option>
+          <option>Kottayam</option>
+          <option>Idukki</option>
+          <option>Ernakulam</option>
+          <option>Thrissur</option>
+          <option>Palakkad</option>
+          <option>Malappuram</option>
+          <option>Kozhikode</option>
+          <option>Wayanad</option>
+          <option>Kannur</option>
+          <option>Kasaragod</option>
+        </select>
+        <textarea name="description" rows="4" placeholder="Short description of the camp"></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="contact-info">
+        <h3>Contact Us</h3>
+        <p>Email: rakthadhanam123@gmail.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Address: 123 Blood Donation Street, Kochi, India</p>
+      </div>
+      <div class="important-links">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="privacy_policy.html">Privacy Policy</a></li>
+          <li><a href="terms_conditions.html">Terms & Conditions</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="social-media">
+        <h3>Follow Us</h3>
+        <a href="#">Facebook</a> |
+        <a href="#">Twitter</a> |
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Rakthadhanam. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

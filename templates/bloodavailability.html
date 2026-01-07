@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Blood Availability</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header class="site-header">
+    <h1>RAKTHADHANAM</h1>
+    <p class="subtitle">Helping Hands</p>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='RAKTHADHANAM.png') }}" alt="Rakthadhanam Logo" class="logo-img">
+    </div>
+  </header>
+
+  <!-- Right Side: Info -->
+  <section class="right-info" style="flex-grow: 1;">
+
+    <div class="table-container">
+      <h2>Blood Availability Search</h2>
+
+      <form method="GET" action="{{ url_for('availability') }}" style="text-align: center; margin-bottom: 20px;">
+        <label for="district" style="font-weight: bold; margin-right: 10px;">Select District:</label>
+        <select name="district" id="district" style="padding: 8px; border-radius: 5px;">
+          <option value="">-- All Districts --</option>
+          {% for d in districts %}
+          <option value="{{ d }}" {% if d==selected_district %}selected{% endif %}>{{ d }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit"
+          style="padding: 8px 15px; margin-left: 10px; background-color: #d32f2f; color: white; border: none; border-radius: 5px; cursor: pointer;">Search</button>
+      </form>
+
+      <table class="availability-table">
+        <thead>
+          <tr>
+            <th>Blood Group</th>
+            <th>Availability (Units)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% set blood_groups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+          {% for group in blood_groups %}
+          <tr>
+            <td><span class="blood-group-badge">{{ group }}</span></td>
+            <td>{{ stock_dict.get(group, 0) }} Units</td>
+            <td>
+              {% if stock_dict.get(group, 0) > 0 %}
+              <span class="status-available">Available</span>
+              {% else %}
+              <span class="status-low">Unavailable</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+</body>
+
+</html>

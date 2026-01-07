@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Emergency Blood Request</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    h2 {
+      color: #d32f2f;
+    }
+
+    form {
+      max-width: 500px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 100px;
+    }
+
+    button {
+      margin-top: 20px;
+      background-color: #d32f2f;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #b71c1c;
+    }
+
+    .flashes {
+      list-style: none;
+      padding: 0;
+      text-align: center;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 20px auto;
+    }
+
+    .flashes li {
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+
+    .flashes li.success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .flashes li.error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    h2 {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <h1>RAKTHADHANAM</h1>
+    <p class="subtitle">Helping Hands</p>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='RAKTHADHANAM.png') }}" alt="Rakthadhanam Logo" class="logo-img">
+    </div>
+  </header>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <h2>Emergency Blood Request Form</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <ul class="flashes">
+    {% for category, message in messages %}
+    <li class="{{ category }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endwith %}
+
+  <div style="display: flex; justify-content: center;">
+    <form id="emergencyRequestForm" action="{{ url_for('request_blood') }}" method="POST">
+      <label for="patientName">Patient Name *</label>
+      <input type="text" id="patientName" name="patientName" required placeholder="Enter patient's full name" />
+
+      <label for="age">Age *</label>
+      <input type="number" id="age" name="age" min="0" max="120" required placeholder="Enter patient's age" />
+
+      <label for="gender">Gender *</label>
+      <select id="gender" name="gender" required>
+        <option value="">-- Select Gender --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="bloodGroup">Blood Group *</label>
+      <select id="bloodGroup" name="bloodGroup" required>
+        <option value="">-- Select Blood Group --</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+      </select>
+
+      <label for="contactNumber">Contact Number *</label>
+      <input type="tel" id="contactNumber" name="contactNumber" required placeholder="Enter your phone number"
+        pattern="[0-9]{10}" title="Enter a 10-digit phone number" />
+
+      <label for="bystanderName">Bystander's Name *</label>
+      <input type="text" id="bystanderName" name="bystanderName" required
+        placeholder="Enter the bystander's full name" />
+
+      <label for="amountRequired">Units of Blood Required *</label>
+      <input type="number" id="amountRequired" name="amountRequired" min="1" required
+        placeholder="Enter number of units" />
+
+      <label for="dateOfNeed">Date of Need *</label>
+      <input type="date" id="dateOfNeed" name="dateOfNeed" required />
+
+      <label for="hospital">Hospital Name *</label>
+      <input type="text" id="hospital" name="hospital" required placeholder="Enter hospital name" />
+
+      <label for="location">Location (City/District) *</label>
+      <input type="text" id="location" name="location" required placeholder="Enter location" />
+
+      <label for="emergencyType">Emergency Type *</label>
+      <select id="emergencyType" name="emergencyType" required>
+        <option value="">-- Select Emergency Type --</option>
+        <option value="Accident">Accident</option>
+        <option value="Surgery">Surgery</option>
+        <option value="Childbirth">Childbirth</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="message">Additional Details / Message</label>
+      <textarea id="message" name="message" placeholder="Provide any additional information"></textarea>
+
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
+</body>
+
+</html>

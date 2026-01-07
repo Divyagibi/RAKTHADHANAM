@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" href="{{ url_for('static', filename='RAKTHADHANAM.png') }}" type="image/png">
+
+
+  <meta charset="UTF-8">
+  <title>Rakthadhanam - Emergency Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header class="site-header">
+    <h1>RAKTHADHANAM</h1>
+    <p class="subtitle">Helping Hands</p>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='RAKTHADHANAM.png') }}" alt="Rakthadhanam Logo" class="logo-img">
+
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar left">
+      <a href="{{ url_for('availability') }}" class="card">Blood Availability</a>
+      <a href="{{ url_for('donors') }}" class="card">Donor Details</a>
+      <a href="{{ url_for('login') }}" class="card">Donor Login</a>
+      <a href="{{ url_for('hospital_login') }}" class="card">Hospital
+        Login</a>
+    </aside>
+
+    <!-- Center Content -->
+    <section class="center">
+      <div class="box emergency-requests">
+        <h2>Emergency Blood Requests</h2>
+        <!-- Dynamic content from emergency requests goes here -->
+        {% if requests %}
+        <ul>
+          {% for req in requests %}
+          <li>
+            <strong>{{ req.blood_group }}</strong> needed at {{ req.hospital }} ({{ req.location }}). Contact: {{
+            req.contact_number }}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>No requests yet...</p>
+        {% endif %}
+      </div>
+      <div class="box summary">
+        <h2>Blood Availability Summary</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Blood Group</th>
+              <th>Available Units</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for stock in blood_stock %}
+            <tr>
+              <td>{{ stock.blood_group }}</td>
+              <td>{{ stock.units }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar right">
+      <a href="{{ url_for('request_blood') }}" class="card">Emergency Request</a>
+      <a href="{{ url_for('camps') }}" class="card">Camps Organized</a>
+      <a href="{{ url_for('volunteers') }}" class="card">Volunteers</a>
+    </aside>
+  </main>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="contact-info">
+        <h3>Contact Us</h3>
+        <p>Email: rakthadhanam123@gmail.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Address: 123 Blood Donation Street, Kochi, India</p>
+      </div>
+      <div class="important-links">
+        <h3>Important Links</h3>
+        <ul>
+          <li><a href="privacy_policy.html">Privacy Policy</a></li>
+          <li><a href="terms_conditions.html">Terms & Conditions</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="social-media">
+        <h3>Follow Us</h3>
+        <a href="#" aria-label="Instagram">Facebook</a> |
+        <a href="#" aria-label="Twitter">Twitter</a> |
+        <a href="#" aria-label="Facebook">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Rakthadhanam. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

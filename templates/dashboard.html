@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Donor Dashboard - Rakthadhanam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            max-width: 800px;
+            width: 90%;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #d32f2f;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .profile-info {
+            margin-bottom: 30px;
+        }
+
+        .profile-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .profile-info strong {
+            color: #333;
+        }
+
+        .availability-section {
+            background-color: #fff3f3;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .status-available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-unavailable {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .toggle-btn {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .toggle-btn:hover {
+            background-color: #b71c1c;
+        }
+
+        .toggle-btn.secondary {
+            background-color: #757575;
+        }
+
+        .toggle-btn.secondary:hover {
+            background-color: #616161;
+        }
+
+        .flashes {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .flashes li {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .flashes li.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .flashes li.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .flashes li.warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h1>RAKTHADHANAM</h1>
+        <p class="subtitle">Helping Hands</p>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='RAKTHADHANAM.png') }}" alt="Rakthadhanam Logo" class="logo-img">
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <ul class="flashes">
+            {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+
+        <h2>Welcome to Your Dashboard, {{ current_user.name }}</h2>
+
+        <div class="profile-info">
+            <p><strong>Blood Group:</strong> {{ current_user.donor.blood_group }}</p>
+            <p><strong>District:</strong> {{ current_user.donor.district }}</p>
+            <p><strong>Contact:</strong> {{ current_user.donor.phone }}</p>
+        </div>
+
+        <div class="availability-section">
+            <h3>Availability Status</h3>
+            <p>
+                Current Status:
+                {% if current_user.donor.availability %}
+                <span class="status-indicator status-available">Available to Donate</span>
+                {% else %}
+                <span class="status-indicator status-unavailable">Not Available</span>
+                {% endif %}
+            </p>
+
+            <form action="{{ url_for('update_availability') }}" method="POST">
+                {% if current_user.donor.availability %}
+                <p>Going unavailable? Click below to remove your profile from the search results.</p>
+                <button type="submit" name="status" value="unavailable" class="toggle-btn secondary">Mark as
+                    Unavailable</button>
+                {% else %}
+                <p>Ready to save lives? Click below to show your profile in search results.</p>
+                <button type="submit" name="status" value="available" class="toggle-btn">Mark as Available</button>
+
+                <div style="margin-top: 15px;">
+                    <label for="last_donation">Update Last Donation Date (Optional):</label>
+                    <input type="date" name="last_donation_date" id="last_donation">
+                    <small style="display:block; color:#666;">If you donated recently, please update this date.</small>
+                </div>
+                {% endif %}
+            </form>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{{ url_for('logout') }}"
+                style="color: #d32f2f; text-decoration: none; font-weight: bold;">Logout</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Donor Login - Rakthadhanam</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      background-image: url("{{ url_for('static', filename='donor-bg.jpg') }}");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* Ensure header takes full width and sits at top */
+    .site-header {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* Center the login box in the remaining space */
+    .login-container-wrapper {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      color: #c0392b;
+      margin-bottom: 1.5rem;
+    }
+
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: #c0392b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .login-box button:hover {
+      background-color: #a93226;
+    }
+
+    .login-box p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .login-box a {
+      color: #c0392b;
+      text-decoration: none;
+    }
+
+    .login-box a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <h1>RAKTHADHANAM</h1>
+    <p class="subtitle">Helping Hands</p>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='RAKTHADHANAM.png') }}" alt="Rakthadhanam Logo" class="logo-img">
+    </div>
+  </header>
+
+  <div class="login-container-wrapper">
+    <div class="login-box">
+      <h2>Donor Login</h2>
+      <form action="{{ url_for('login') }}" method="POST">
+        <input type="text" placeholder="Donor ID or Email" name="email" required>
+        <input type="password" placeholder="Password" name="password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p>New donor? <a href="{{ url_for('register') }}">Register here</a></p>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Volunteer Information & Registration</title>
+  <style>
+    body {
+      background-color: #f9f9f9;
+      padding: 2rem;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .volunteer-container {
+      display: flex;
+      flex-direction: row;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .info-section {
+      flex: 2;
+      max-width: 60%;
+    }
+
+    .info-section h2 {
+      color: hsl(0, 70%, 45%);
+      margin-bottom: 1rem;
+    }
+
+    .club-card {
+      background-color: white;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .club-card h3 {
+      margin: 0;
+      color: #2c3e50;
+    }
+
+    .club-card p {
+      color: #555;
+      margin-top: 0.5rem;
+    }
+
+    .form-section {
+      flex: 1;
+      background-color: #ffffff;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      height: fit-content;
+    }
+
+    .form-section h2 {
+      color: hsl(0, 70%, 45%);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .form-section input,
+    .form-section textarea,
+    .form-section select {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .form-section button {
+      width: 100%;
+      background-color: hsl(0, 70%, 45%);
+      color: white;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .form-section button:hover {
+      background-color: hsl(0, 70%, 40%);
+    }
+
+    @media (max-width: 992px) {
+      .volunteer-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .info-section,
+      .form-section {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <h1>RAKTHADHANAM</h1>
+    <p class="subtitle">Helping Hands</p>
+    <div class="logo-container">
+      <img src="{{ url_for('static', filename='RAKTHADHANAM.png') }}" alt="Rakthadhanam Logo" class="logo-img">
+    </div>
+  </header>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <h1 style="text-align:center; color:hsl(0, 70%, 45%); margin-bottom:2rem;">Volunteer Network Across Kerala</h1>
+
+  <div class="volunteer-container">
+
+    <!-- Volunteer Info Section -->
+    <div class="info-section">
+      <h2>Registered Volunteers</h2>
+
+      <div id="volunteer-list">
+        {% if volunteers %}
+        {% for vol in volunteers %}
+        <div class="club-card">
+          <h3>{{ vol.name }} 📞 <span style="font-weight:normal;">{{ vol.phone }}</span></h3>
+          <p><strong>District:</strong> {{ vol.district }}</p>
+          <p><strong>Email:</strong> {{ vol.email }}</p>
+          <p><strong>Interest:</strong> {{ vol.interest }}</p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No volunteers registered yet.</p>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- Volunteer Registration Form -->
+    <div class="form-section">
+      <h2>Become a Volunteer</h2>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <div
+        style="padding: 10px; margin-bottom: 10px; border-radius: 5px; background-color: {% if category=='error' %}#f8d7da{% else %}#d4edda{% endif %}; color: {% if category=='error' %}#721c24{% else %}#155724{% endif %};">
+        {{ message }}
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+      <form id="volunteer-form" action="{{ url_for('volunteers') }}" method="post">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="text" name="contact" placeholder="Phone Number" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <select name="district" required>
+          <option value="">Select District</option>
+          <option value="Trivandrum">Trivandrum</option>
+          <option value="Kollam">Kollam</option>
+          <option value="Pathanamthitta">Pathanamthitta</option>
+          <option value="Alappuzha">Alappuzha</option>
+          <option value="Kottayam">Kottayam</option>
+          <option value="Idukki">Idukki</option>
+          <option value="Ernakulam">Ernakulam</option>
+          <option value="Thrissur">Thrissur</option>
+          <option value="Palakkad">Palakkad</option>
+          <option value="Malappuram">Malappuram</option>
+          <option value="Kozhikode">Kozhikode</option>
+          <option value="Wayanad">Wayanad</option>
+          <option value="Kannur">Kannur</option>
+          <option value="Kasaragod">Kasaragod</option>
+        </select>
+        <textarea name="interest" rows="4" placeholder="Why do you want to volunteer?" required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+
+
+</body>
+
+</html>
